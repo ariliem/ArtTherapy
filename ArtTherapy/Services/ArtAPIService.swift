@@ -1,13 +1,6 @@
-//
-//  ArtAPIService.swift
-//  ArtTherapy
-//
-//  Created by MacBook PRO on 13.12.2026.
-//
-
 import Foundation
 
-
+// MARK: - Network Error Enum
 enum NetworkError: LocalizedError {
     case invalidURL
     case noData
@@ -17,18 +10,18 @@ enum NetworkError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidURL:
-            return "Invalid API URL."
+            return "Invalid museum API URL."
         case .noData:
-            return "No data received from the museum server."
+            return "Unable to connect to the Art Institute server. Check your internet connection."
         case .serverError(let code):
-            return "Server returned an error (code \(code))."
+            return "Museum server returned an error (HTTP \(code))."
         case .decodingError:
-            return "Failed to process artworks data."
+            return "Failed to parse artwork collection data."
         }
     }
 }
 
-
+// MARK: - Art API Service
 final class ArtAPIService {
     static let shared = ArtAPIService()
     private init() {}
@@ -37,7 +30,7 @@ final class ArtAPIService {
 
     func fetchArtworks(completion: @escaping (Result<[Artwork], NetworkError>) -> Void) {
         let fields = "id,title,artist_title,date_display,date_start,medium_display,dimensions,artwork_type_title,is_on_view,image_id,short_description"
-        let urlString = "\(baseURL)?limit=40&fields=\(fields)"
+        let urlString = "\(baseURL)?limit=45&fields=\(fields)"
 
         guard let url = URL(string: urlString) else {
             completion(.failure(.invalidURL))
@@ -62,10 +55,9 @@ final class ArtAPIService {
             }
 
             do {
-                let decodedResponse = try JSONDecoder().decode(ArtworksResponse.self, from: data)
-             
-                let validArtworks = decodedResponse.data.filter { $0.imageId != nil }
-                completion(.success(validArtworks))
+                let decoded = try JSONDecoder().decode(ArtworksResponse.self, from: data)
+                let artworksWithImages = decoded.data.filter { $0.imageId != nil }
+                completion(.success(artworksWithImages))
             } catch {
                 completion(.failure(.decodingError))
             }

@@ -1,13 +1,6 @@
-//
-//  FilterOptions.swift
-//  ArtTherapy
-//
-//  Created by MacBook PRO on 13.12.2026.
-//
-
 import Foundation
 
-
+// MARK: - Artwork Category Enum
 enum ArtworkCategory: Int, CaseIterable {
     case all = 0
     case painting = 1
@@ -40,15 +33,27 @@ enum ArtworkCategory: Int, CaseIterable {
     }
 }
 
-
+// MARK: - Sort Order Enum
 enum ArtworkSortOrder: Int, CaseIterable {
     case defaultOrder = 0
     case oldestFirst = 1
     case newestFirst = 2
 }
 
+// MARK: - Screen State Enum
+enum ScreenState {
+    case loading
+    case loaded
+    case error(String)
+}
 
+// MARK: - Filter Options Model
 struct FilterOptions {
     var sortOrder: ArtworkSortOrder = .defaultOrder
     var onlyOnView: Bool = false
+    var onlyFavorites: Bool = false
+
+    var isActive: Bool {
+        return sortOrder != .defaultOrder || onlyOnView || onlyFavorites
+    }
 }

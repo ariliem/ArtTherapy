@@ -1,24 +1,610 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="13122.16" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Nav-Gal-001">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="13104.12"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21679"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--View Controller-->
+        <!--Artworks-->
         <scene sceneID="tne-QT-ifu">
             <objects>
-                <viewController id="BYZ-38-t0r" customClass="ViewController" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="BYZ-38-t0r" customClass="GalleryViewController" customModule="ArtTherapy" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <color key="backgroundColor" xcode11CocoaTouchSystemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                        <subviews>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="Gal-Seg-001">
+                                <rect key="frame" x="16" y="163" width="361" height="32"/>
+                                <segments>
+                                    <segment title="All"/>
+                                    <segment title="Paintings"/>
+                                    <segment title="Sculptures"/>
+                                    <segment title="Prints"/>
+                                </segments>
+                                <connections>
+                                    <action selector="categoryChanged:" destination="BYZ-38-t0r" eventType="valueChanged" id="Gal-Act-001"/>
+                                </connections>
+                            </segmentedControl>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="88" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="Gal-Tbl-001">
+                                <rect key="frame" x="0.0" y="206" width="393" height="646"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="ArtworkCell" rowHeight="88" id="Gal-Cel-001" customClass="ArtworkCell" customModule="ArtTherapy" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="50" width="393" height="88"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Gal-Cel-001" id="Gal-Cel-Cnt">
+                                            <rect key="frame" x="0.0" y="0.0" width="362.66666666666669" height="88"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Cel-Img-001">
+                                                    <rect key="frame" x="16" y="12" width="64" height="64"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" constant="64" id="Cel-Cst-001"/>
+                                                        <constraint firstAttribute="height" constant="64" id="Cel-Cst-002"/>
+                                                    </constraints>
+                                                </imageView>
+                                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="Cel-Stk-001">
+                                                    <rect key="frame" x="92" y="14.333333333333332" width="234.66666666666666" height="59.333333333333343"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Artwork Title" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cel-Lbl-001">
+                                                            <rect key="frame" x="0.0" y="0.0" width="234.66666666666666" height="19.333333333333332"/>
+                                                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                                            <nil key="textColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Artist Name" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cel-Lbl-002">
+                                                            <rect key="frame" x="0.0" y="23.333333333333336" width="234.66666666666666" height="17"/>
+                                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                            <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="1889" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cel-Lbl-003">
+                                                            <rect key="frame" x="0.0" y="44.333333333333336" width="234.66666666666666" height="15"/>
+                                                            <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                            <color key="textColor" systemColor="tertiaryLabelColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                    </subviews>
+                                                </stackView>
+                                                <imageView hidden="YES" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="heart.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Cel-Fav-001">
+                                                    <rect key="frame" x="334.66666666666669" y="34" width="20" height="20"/>
+                                                    <color key="tintColor" systemColor="systemRedColor"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" constant="20" id="Cel-Cst-009"/>
+                                                        <constraint firstAttribute="height" constant="20" id="Cel-Cst-010"/>
+                                                    </constraints>
+                                                </imageView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="Cel-Img-001" firstAttribute="leading" secondItem="Gal-Cel-Cnt" secondAttribute="leading" constant="16" id="Cel-Cst-003"/>
+                                                <constraint firstItem="Cel-Img-001" firstAttribute="top" secondItem="Gal-Cel-Cnt" secondAttribute="top" constant="12" id="Cel-Cst-004"/>
+                                                <constraint firstAttribute="bottom" secondItem="Cel-Img-001" secondAttribute="bottom" constant="12" id="Cel-Cst-005"/>
+                                                <constraint firstItem="Cel-Stk-001" firstAttribute="leading" secondItem="Cel-Img-001" secondAttribute="trailing" constant="12" id="Cel-Cst-006"/>
+                                                <constraint firstItem="Cel-Fav-001" firstAttribute="leading" secondItem="Cel-Stk-001" secondAttribute="trailing" constant="8" id="Cel-Cst-007"/>
+                                                <constraint firstAttribute="trailing" secondItem="Cel-Fav-001" secondAttribute="trailing" constant="8" id="Cel-Cst-011"/>
+                                                <constraint firstItem="Cel-Stk-001" firstAttribute="centerY" secondItem="Gal-Cel-Cnt" secondAttribute="centerY" id="Cel-Cst-008"/>
+                                                <constraint firstItem="Cel-Fav-001" firstAttribute="centerY" secondItem="Gal-Cel-Cnt" secondAttribute="centerY" id="Cel-Cst-012"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="artistLabel" destination="Cel-Lbl-002" id="Cel-Out-001"/>
+                                            <outlet property="favoriteImageView" destination="Cel-Fav-001" id="Cel-Out-005"/>
+                                            <outlet property="thumbnailImageView" destination="Cel-Img-001" id="Cel-Out-002"/>
+                                            <outlet property="titleLabel" destination="Cel-Lbl-001" id="Cel-Out-003"/>
+                                            <outlet property="yearLabel" destination="Cel-Lbl-003" id="Cel-Out-004"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
+                            </tableView>
+                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="Gal-Act-Ind">
+                                <rect key="frame" x="178" y="407.66666666666669" width="37" height="37"/>
+                            </activityIndicatorView>
+                            <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="Gal-Err-Stk">
+                                <rect key="frame" x="32" y="380.66666666666669" width="329" height="90.666666666666686"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="wifi.exclamationmark" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Gal-Err-Img">
+                                        <rect key="frame" x="148.66666666666666" y="0.33333333333333215" width="32" height="27.333333333333336"/>
+                                        <color key="tintColor" systemColor="systemBrownColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="32" id="Gal-Err-Cst1"/>
+                                            <constraint firstAttribute="height" constant="28" id="Gal-Err-Cst2"/>
+                                        </constraints>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Failed to load artworks" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Gal-Err-Lbl">
+                                        <rect key="frame" x="79.333333333333329" y="42" width="170.33333333333337" height="20.333333333333329"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Gal-Err-Btn">
+                                        <rect key="frame" x="128" y="76.333333333333314" width="73" height="34.333333333333343"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled" title="Retry">
+                                            <color key="baseBackgroundColor" systemColor="systemBrownColor"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="retryTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="Gal-Act-002"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="Gal-Seg-001" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="8" id="Gal-Cst-001"/>
+                            <constraint firstItem="Gal-Seg-001" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="Gal-Cst-002"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="Gal-Seg-001" secondAttribute="trailing" constant="16" id="Gal-Cst-003"/>
+                            <constraint firstItem="Gal-Tbl-001" firstAttribute="top" secondItem="Gal-Seg-001" secondAttribute="bottom" constant="12" id="Gal-Cst-004"/>
+                            <constraint firstItem="Gal-Tbl-001" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="Gal-Cst-005"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="Gal-Tbl-001" secondAttribute="trailing" id="Gal-Cst-006"/>
+                            <constraint firstAttribute="bottom" secondItem="Gal-Tbl-001" secondAttribute="bottom" id="Gal-Cst-007"/>
+                            <constraint firstItem="Gal-Act-Ind" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="Gal-Cst-008"/>
+                            <constraint firstItem="Gal-Act-Ind" firstAttribute="centerY" secondItem="8bC-Xf-vdC" secondAttribute="centerY" id="Gal-Cst-009"/>
+                            <constraint firstItem="Gal-Err-Stk" firstAttribute="centerY" secondItem="8bC-Xf-vdC" secondAttribute="centerY" id="Gal-Cst-010"/>
+                            <constraint firstItem="Gal-Err-Stk" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="32" id="Gal-Cst-011"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="Gal-Err-Stk" secondAttribute="trailing" constant="32" id="Gal-Cst-012"/>
+                        </constraints>
                     </view>
+                    <navigationItem key="navigationItem" title="Artworks" id="Gal-Nav-001">
+                        <barButtonItem key="rightBarButtonItem" title="Filter" image="line.3.horizontal.decrease.circle" catalog="system" id="Gal-Bar-001">
+                            <color key="tintColor" systemColor="systemBrownColor"/>
+                            <connections>
+                                <segue destination="Nav-Flt-001" kind="presentation" identifier="ShowFilterModal" id="Seg-Flt-001"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="activityIndicator" destination="Gal-Act-Ind" id="Gal-Out-001"/>
+                        <outlet property="categorySegmentedControl" destination="Gal-Seg-001" id="Gal-Out-002"/>
+                        <outlet property="errorLabel" destination="Gal-Err-Lbl" id="Gal-Out-003"/>
+                        <outlet property="errorStackView" destination="Gal-Err-Stk" id="Gal-Out-004"/>
+                        <outlet property="filterBarButton" destination="Gal-Bar-001" id="Gal-Out-005"/>
+                        <outlet property="tableView" destination="Gal-Tbl-001" id="Gal-Out-006"/>
+                        <segue destination="Det-VC-001" kind="show" identifier="ShowArtworkDetail" id="Seg-Det-001"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
+            <point key="canvasLocation" x="1048" y="4"/>
+        </scene>
+        <!--Artwork Detail View Controller-->
+        <scene sceneID="Det-Scn-001">
+            <objects>
+                <viewController id="Det-VC-001" customClass="ArtworkDetailViewController" customModule="ArtTherapy" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Det-Vw-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Scr-001">
+                                <rect key="frame" x="0.0" y="103" width="393" height="749"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Stk-001">
+                                        <rect key="frame" x="16" y="16" width="361" height="585"/>
+                                        <subviews>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Img-001">
+                                                <rect key="frame" x="0.0" y="0.0" width="361" height="280"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="280" id="Det-Cst-001"/>
+                                                </constraints>
+                                            </imageView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Artwork Title" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Lbl-001">
+                                                <rect key="frame" x="0.0" y="294" width="361" height="26.333333333333314"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Artist Name" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Lbl-002">
+                                                <rect key="frame" x="0.0" y="334.33333333333331" width="361" height="19.333333333333314"/>
+                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="16"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="● Currently On View in Museum" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Lbl-003">
+                                                <rect key="frame" x="0.0" y="367.66666666666669" width="361" height="15.666666666666686"/>
+                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/>
+                                                <color key="textColor" systemColor="systemGreenColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Year &amp; Medium" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Lbl-004">
+                                                <rect key="frame" x="0.0" y="397.33333333333331" width="361" height="17"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Description" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Lbl-005">
+                                                <rect key="frame" x="0.0" y="428.33333333333331" width="361" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Div-001">
+                                                <rect key="frame" x="0.0" y="460.33333333333331" width="361" height="1"/>
+                                                <color key="backgroundColor" systemColor="separatorColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="1" id="Det-Cst-011"/>
+                                                </constraints>
+                                            </view>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your Rating: Not rated yet" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Lbl-006">
+                                                <rect key="frame" x="0.0" y="475.33333333333331" width="361" height="19.333333333333314"/>
+                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="No comment yet." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Lbl-007">
+                                                <rect key="frame" x="0.0" y="508.66666666666669" width="361" height="17"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Btn-001">
+                                                <rect key="frame" x="0.0" y="539.66666666666663" width="361" height="46"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="46" id="Det-Cst-012"/>
+                                                </constraints>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="filled" title="Rate &amp; Comment">
+                                                    <color key="baseBackgroundColor" systemColor="systemBrownColor"/>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <segue destination="Nav-Fdb-001" kind="presentation" identifier="ShowFeedbackModal" id="Seg-Fdb-001"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="Det-Stk-001" firstAttribute="top" secondItem="Det-Scr-Cnt" secondAttribute="top" constant="16" id="Det-Cst-002"/>
+                                    <constraint firstItem="Det-Stk-001" firstAttribute="leading" secondItem="Det-Scr-Cnt" secondAttribute="leading" constant="16" id="Det-Cst-003"/>
+                                    <constraint firstItem="Det-Stk-001" firstAttribute="trailing" secondItem="Det-Scr-Cnt" secondAttribute="trailing" constant="-16" id="Det-Cst-004"/>
+                                    <constraint firstItem="Det-Stk-001" firstAttribute="bottom" secondItem="Det-Scr-Cnt" secondAttribute="bottom" constant="-24" id="Det-Cst-005"/>
+                                    <constraint firstItem="Det-Stk-001" firstAttribute="width" secondItem="Det-Scr-Frm" secondAttribute="width" constant="-32" id="Det-Cst-006"/>
+                                </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="Det-Scr-Cnt"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="Det-Scr-Frm"/>
+                            </scrollView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="Det-Saf-001"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="Det-Scr-001" firstAttribute="top" secondItem="Det-Saf-001" secondAttribute="top" id="Det-Cst-007"/>
+                            <constraint firstItem="Det-Scr-001" firstAttribute="leading" secondItem="Det-Saf-001" secondAttribute="leading" id="Det-Cst-008"/>
+                            <constraint firstItem="Det-Saf-001" firstAttribute="trailing" secondItem="Det-Scr-001" secondAttribute="trailing" id="Det-Cst-009"/>
+                            <constraint firstAttribute="bottom" secondItem="Det-Scr-001" secondAttribute="bottom" id="Det-Cst-010"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" largeTitleDisplayMode="never" id="Det-Nav-001">
+                        <barButtonItem key="rightBarButtonItem" title="Favorite" image="heart" catalog="system" id="Det-Bar-001">
+                            <color key="tintColor" systemColor="systemBrownColor"/>
+                            <connections>
+                                <action selector="favoriteTapped:" destination="Det-VC-001" id="Det-Act-001"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="artistLabel" destination="Det-Lbl-002" id="Det-Out-001"/>
+                        <outlet property="artworkImageView" destination="Det-Img-001" id="Det-Out-002"/>
+                        <outlet property="commentLabel" destination="Det-Lbl-007" id="Det-Out-008"/>
+                        <outlet property="descriptionLabel" destination="Det-Lbl-005" id="Det-Out-003"/>
+                        <outlet property="favoriteBarButton" destination="Det-Bar-001" id="Det-Out-007"/>
+                        <outlet property="feedbackButton" destination="Det-Btn-001" id="Det-Out-009"/>
+                        <outlet property="metadataLabel" destination="Det-Lbl-004" id="Det-Out-004"/>
+                        <outlet property="ratingLabel" destination="Det-Lbl-006" id="Det-Out-010"/>
+                        <outlet property="statusLabel" destination="Det-Lbl-003" id="Det-Out-005"/>
+                        <outlet property="titleLabel" destination="Det-Lbl-001" id="Det-Out-006"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Det-Rsp-001" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1950" y="-260"/>
+        </scene>
+        <!--Rate & Comment-->
+        <scene sceneID="Fdb-Scn-001">
+            <objects>
+                <viewController id="Fdb-VC-001" customClass="FeedbackViewController" customModule="ArtTherapy" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Fdb-Vw-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="842"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="18" translatesAutoresizingMaskIntoConstraints="NO" id="Fdb-Stk-001">
+                                <rect key="frame" x="20" y="76" width="353" height="390"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Artwork Title" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Fdb-Lbl-001">
+                                        <rect key="frame" x="0.0" y="0.0" width="353" height="24"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Rating (1 to 5 stars)" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Fdb-Lbl-002">
+                                        <rect key="frame" x="0.0" y="42" width="353" height="19.333333333333329"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="4" translatesAutoresizingMaskIntoConstraints="NO" id="Fdb-Seg-001">
+                                        <rect key="frame" x="0.0" y="79.333333333333343" width="353" height="32"/>
+                                        <segments>
+                                            <segment title="1 ★"/>
+                                            <segment title="2 ★"/>
+                                            <segment title="3 ★"/>
+                                            <segment title="4 ★"/>
+                                            <segment title="5 ★"/>
+                                        </segments>
+                                    </segmentedControl>
+                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Fdb-Stk-002">
+                                        <rect key="frame" x="0.0" y="128.33333333333334" width="353" height="31"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Save to Favorites" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Fdb-Lbl-003">
+                                                <rect key="frame" x="0.0" y="5.3333333333333144" width="292" height="20.333333333333332"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Fdb-Swt-001">
+                                                <rect key="frame" x="304" y="0.0" width="51" height="31"/>
+                                                <color key="onTintColor" systemColor="systemRedColor"/>
+                                            </switch>
+                                        </subviews>
+                                    </stackView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your Comment" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Fdb-Lbl-004">
+                                        <rect key="frame" x="0.0" y="177.33333333333334" width="353" height="19.333333333333343"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="Fdb-Txt-001">
+                                        <rect key="frame" x="0.0" y="214.66666666666669" width="353" height="111.33333333333331"/>
+                                        <color key="backgroundColor" systemColor="secondarySystemBackgroundColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="112" id="Fdb-Cst-001"/>
+                                        </constraints>
+                                        <color key="textColor" systemColor="labelColor"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                        <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                    </textView>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Fdb-Btn-001">
+                                        <rect key="frame" x="0.0" y="344" width="353" height="46"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="46" id="Fdb-Cst-002"/>
+                                        </constraints>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled" title="Save Review">
+                                            <color key="baseBackgroundColor" systemColor="systemBrownColor"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="saveTapped:" destination="Fdb-VC-001" eventType="touchUpInside" id="Fdb-Act-001"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="Fdb-Saf-001"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="Fdb-Stk-001" firstAttribute="top" secondItem="Fdb-Saf-001" secondAttribute="top" constant="20" id="Fdb-Cst-003"/>
+                            <constraint firstItem="Fdb-Stk-001" firstAttribute="leading" secondItem="Fdb-Saf-001" secondAttribute="leading" constant="20" id="Fdb-Cst-004"/>
+                            <constraint firstItem="Fdb-Saf-001" firstAttribute="trailing" secondItem="Fdb-Stk-001" secondAttribute="trailing" constant="20" id="Fdb-Cst-005"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Rate &amp; Comment" id="Fdb-Nav-001">
+                        <barButtonItem key="leftBarButtonItem" title="Clear" id="Fdb-Bar-001">
+                            <color key="tintColor" systemColor="systemBrownColor"/>
+                            <connections>
+                                <action selector="clearTapped:" destination="Fdb-VC-001" id="Fdb-Act-002"/>
+                            </connections>
+                        </barButtonItem>
+                        <barButtonItem key="rightBarButtonItem" title="Cancel" id="Fdb-Bar-002">
+                            <color key="tintColor" systemColor="systemBrownColor"/>
+                            <connections>
+                                <action selector="cancelTapped:" destination="Fdb-VC-001" id="Fdb-Act-003"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="artworkTitleLabel" destination="Fdb-Lbl-001" id="Fdb-Out-001"/>
+                        <outlet property="commentTextView" destination="Fdb-Txt-001" id="Fdb-Out-002"/>
+                        <outlet property="favoriteSwitch" destination="Fdb-Swt-001" id="Fdb-Out-003"/>
+                        <outlet property="ratingSegmentedControl" destination="Fdb-Seg-001" id="Fdb-Out-004"/>
+                        <outlet property="saveButton" destination="Fdb-Btn-001" id="Fdb-Out-005"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Fdb-Rsp-001" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3720" y="-260"/>
+        </scene>
+        <!--Filters & Sort-->
+        <scene sceneID="Flt-Scn-001">
+            <objects>
+                <viewController id="Flt-VC-001" customClass="FilterViewController" customModule="ArtTherapy" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Flt-Vw-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="842"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="22" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Stk-001">
+                                <rect key="frame" x="20" y="80" width="353" height="246.33333333333334"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Sort Collection by Year" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Lbl-001">
+                                        <rect key="frame" x="0.0" y="0.0" width="353" height="19.333333333333332"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Seg-001">
+                                        <rect key="frame" x="0.0" y="41.333333333333329" width="353" height="32"/>
+                                        <segments>
+                                            <segment title="Default"/>
+                                            <segment title="Oldest First"/>
+                                            <segment title="Newest First"/>
+                                        </segments>
+                                    </segmentedControl>
+                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Stk-002">
+                                        <rect key="frame" x="0.0" y="94.333333333333343" width="353" height="31"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Only On View in Museum" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Lbl-002">
+                                                <rect key="frame" x="0.0" y="5.3333333333333144" width="292" height="20.333333333333332"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Swt-001">
+                                                <rect key="frame" x="304" y="0.0" width="51" height="31"/>
+                                                <color key="onTintColor" systemColor="systemBrownColor"/>
+                                            </switch>
+                                        </subviews>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Stk-003">
+                                        <rect key="frame" x="0.0" y="147.33333333333334" width="353" height="31"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Only Favorites" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Lbl-003">
+                                                <rect key="frame" x="0.0" y="5.3333333333333144" width="292" height="20.333333333333332"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Swt-002">
+                                                <rect key="frame" x="304" y="0.0" width="51" height="31"/>
+                                                <color key="onTintColor" systemColor="systemRedColor"/>
+                                            </switch>
+                                        </subviews>
+                                    </stackView>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Btn-001">
+                                        <rect key="frame" x="0.0" y="200.33333333333334" width="353" height="46"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="46" id="Flt-Cst-001"/>
+                                        </constraints>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled" title="Apply Filters">
+                                            <color key="baseBackgroundColor" systemColor="systemBrownColor"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="applyTapped:" destination="Flt-VC-001" eventType="touchUpInside" id="Flt-Act-001"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="Flt-Saf-001"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="Flt-Stk-001" firstAttribute="top" secondItem="Flt-Saf-001" secondAttribute="top" constant="24" id="Flt-Cst-002"/>
+                            <constraint firstItem="Flt-Stk-001" firstAttribute="leading" secondItem="Flt-Saf-001" secondAttribute="leading" constant="20" id="Flt-Cst-003"/>
+                            <constraint firstItem="Flt-Saf-001" firstAttribute="trailing" secondItem="Flt-Stk-001" secondAttribute="trailing" constant="20" id="Flt-Cst-004"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Filters &amp; Sort" id="Flt-Nav-001">
+                        <barButtonItem key="leftBarButtonItem" title="Reset" id="Flt-Bar-001">
+                            <color key="tintColor" systemColor="systemBrownColor"/>
+                            <connections>
+                                <action selector="resetTapped:" destination="Flt-VC-001" id="Flt-Act-002"/>
+                            </connections>
+                        </barButtonItem>
+                        <barButtonItem key="rightBarButtonItem" title="Close" id="Flt-Bar-002">
+                            <color key="tintColor" systemColor="systemBrownColor"/>
+                            <connections>
+                                <action selector="closeTapped:" destination="Flt-VC-001" id="Flt-Act-003"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="applyButton" destination="Flt-Btn-001" id="Flt-Out-001"/>
+                        <outlet property="favoritesSwitch" destination="Flt-Swt-002" id="Fdb-Out-009"/>
+                        <outlet property="onViewSwitch" destination="Flt-Swt-001" id="Flt-Out-002"/>
+                        <outlet property="sortSegmentedControl" destination="Flt-Seg-001" id="Flt-Out-003"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Flt-Rsp-001" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2850" y="450"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="Nav-Scn-001">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="Nav-Gal-001" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="Nav-Bar-001">
+                        <rect key="frame" x="0.0" y="59" width="393" height="96"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="BYZ-38-t0r" kind="relationship" relationship="rootViewController" id="Rel-Gal-001"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Nav-Rsp-001" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="135" y="4"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="Nav-Scn-002">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="Nav-Flt-001" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="Nav-Bar-002">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="56"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="Flt-VC-001" kind="relationship" relationship="rootViewController" id="Rel-Flt-001"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Nav-Rsp-002" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1950" y="450"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="Nav-Scn-003">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="Nav-Fdb-001" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="Nav-Bar-003">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="56"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="Fdb-VC-001" kind="relationship" relationship="rootViewController" id="Rel-Fdb-001"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Nav-Rsp-003" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2850" y="-260"/>
         </scene>
     </scenes>
+    <resources>
+        <image name="heart" catalog="system" width="128" height="107"/>
+        <image name="heart.fill" catalog="system" width="128" height="107"/>
+        <image name="line.3.horizontal.decrease.circle" catalog="system" width="128" height="123"/>
+        <image name="wifi.exclamationmark" catalog="system" width="128" height="113"/>
+        <systemColor name="labelColor">
+            <color red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="secondarySystemBackgroundColor">
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="separatorColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.28999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemBrownColor">
+            <color red="0.63529411764705879" green="0.51764705882352946" blue="0.36862745098039218" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemGreenColor">
+            <color red="0.20392156862745098" green="0.7803921568627451" blue="0.34901960784313724" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemRedColor">
+            <color red="1" green="0.23137254901960785" blue="0.18823529411764706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="tertiaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.29803921568627451" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
 </document>

@@ -1,18 +1,20 @@
-//
-//  Artwork.swift
-//  ArtTherapy
-//
-//  Created by MacBook PRO on 13.12.2026.
-//
-
 import Foundation
 
-
+// MARK: - API Response Wrapper
 struct ArtworksResponse: Codable {
     let data: [Artwork]
+    let config: APIConfig?
 }
 
+struct APIConfig: Codable {
+    let iiifUrl: String?
 
+    enum CodingKeys: String, CodingKey {
+        case iiifUrl = "iiif_url"
+    }
+}
+
+// MARK: - Artwork Model
 struct Artwork: Codable {
     let id: Int
     let title: String
@@ -40,7 +42,7 @@ struct Artwork: Codable {
         case shortDescription = "short_description"
     }
 
-
+    // MARK: - Computed Properties
     var displayArtist: String {
         guard let artist = artistTitle, !artist.isEmpty else {
             return "Unknown Artist"
@@ -55,13 +57,34 @@ struct Artwork: Codable {
         return date
     }
 
+    var displayMedium: String {
+        guard let medium = mediumDisplay, !medium.isEmpty else {
+            return "Medium not specified"
+        }
+        return medium
+    }
+
+    var displayDimensions: String {
+        guard let dims = dimensions, !dims.isEmpty else {
+            return "Dimensions unknown"
+        }
+        return dims
+    }
+
+    var displayDescription: String {
+        guard let desc = shortDescription, !desc.isEmpty else {
+            return "This artwork is part of the permanent collection of the Art Institute of Chicago. Detailed historical commentary is currently unavailable in the digital archive."
+        }
+        return desc.replacingOccurrences(of: "<[^>]+>", with: "", options: .regularExpression)
+    }
+
     var thumbnailURL: URL? {
         guard let imageId = imageId else { return nil }
-        return URL(string: "https://www.artic.edu/iiif/2/\(imageId)/full/400,/0/default.jpg")
+        return URL(string: "https://www.artic.edu/iiif/2/\(imageId)/full/200,/0/default.jpg")
     }
 
     var fullImageURL: URL? {
         guard let imageId = imageId else { return nil }
-        return URL(string: "https://www.artic.edu/iiif/2/\(imageId)/full/843,/0/default.jpg")
+        return URL(string: "https://www.artic.edu/iiif/2/\(imageId)/full/600,/0/default.jpg")
     }
 }
